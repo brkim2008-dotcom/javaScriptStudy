@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title> 
+</head>
+<body>
+<script>
+    /*
+    크기 지정없이 배열 선언(전역변수) 
+    */
+    let studentArray = new Array();
+
+    let getAverage = function(){
+        //사용자가 입력한 학생수를 얻어옴 
+        let countOfStudent = document.getElementById("numOfStudent").value;
+        let total = 0;
+        for(let i=0 ; i<countOfStudent ; i++){
+        //학생수 만큼 반복해서 점수를 입력받는다. 
+            studentArray[i] = 
+                parseInt(prompt(i+1 +"번째 학생점수", "77"));
+        //배열에 저장된 점수를 total에 누적해서 합산한다. 
+            total += studentArray[i];
+        }
+        //평균 계산
+        let average = total / countOfStudent;
+        //각 학생의 점수와 총합, 평균을 하나의 문자열로 연결한다. 
+        let stringResult = "";
+        for(let i=0 ; i<countOfStudent ; i++){
+            stringResult += (i+1) +"번째학생의점수:"+studentArray[i] +"\r\n";
+        }		
+        stringResult += "총점:"+ total +", 평균:"+ average;
+        //경고창으로 문자열을 출력한다. 
+        alert(stringResult);
+    }
+</script>
+<h2>배열을 이용한 평균구하기</h2>
+<!-- table>tr*2>td*2 -->
+<table border="1">
+    <tr>
+        <td>학생수입력:</td>
+        <!-- number타입으로 지정하여 숫자 증감을 위한 스핀박스를 통해
+             값을 입력한다. 또한 영문/한글은 입력할 수 없게된다. -->
+        <td><input type="number" id="numOfStudent" size="5" 
+                value="1"/></td>
+    </tr>
+    <tr>
+        <td colspan="2">
+            <button type="button" onclick="getAverage();">
+                평균구하기</button>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
+

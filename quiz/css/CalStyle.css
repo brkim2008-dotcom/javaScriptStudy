@@ -1,0 +1,38 @@
+table{
+    border:1px solid #c7c7c7;
+    background-color:#dddddd;
+    border-radius:10px;
+}
+button, input{
+    border:1px solid #dddddd; 
+    border-radius:10px;
+    font-size:1.5em; height:50px;
+    color:#ffffff;
+}
+button.key_type1{
+    width:204px; background-color:#7b7b7b;
+}
+button.key_type1:hover{
+    background-color:#4b4b4b; cursor: pointer;
+}
+button.key_type2, input.key_type2{
+    width:100px; background-color:#373737;
+}
+button.key_type2:hover, input.key_type2:hover{
+    background-color:#838383; cursor: pointer;
+}
+button.key_type3, input.key_type3{
+    width:100px; background-color:#fa960a;
+}
+button.key_type3:hover, input.key_type3:hover{
+    background-color:#a76100; cursor: pointer;
+}
+#lcd{
+    background-color:#70c738; font-size:40px;
+    color:#373737; font-weight:bold; 
+    text-align:right; border-radius:10px;
+    padding:10px;		
+}
+h2{
+    text-align:center;
+}

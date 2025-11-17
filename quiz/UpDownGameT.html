@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>업다운게임</h2>    
+    <h3>1~100사이의 숫자를 입력하세요</h3>
+    <h4>시도횟수 : <span id='tryCount' style="font-size: 2em;">0</span>회</h4>
+    <div>
+        숫자입력 : <input type="number" id="inputNum" style="width:50px;" >
+        <button type="button" onclick="gameStart();">확인</button>
+
+        <button type="button" onclick="location.reload();" id="reload">새로고침</button>
+
+        <p>
+            <img src="../images/updowngame.jpg" width="200" id="gameImg">
+        </p>        
+    </div>
+
+    <script>
+    /* script 태그를 body 하위에 작성하면 모든 엘리먼트를 
+    로드한 후 스크립트가 실행되므로 onload와 같은 이벤트를 
+    기술하지 않아도 된다. */
+    
+    //새로고침 버튼을 숨김처리한다. 
+    document.getElementById("reload").style.display = 'none';
+    //게임 시도 횟수
+    var gameCount = 0;
+    /*
+    업다운 게임 진행을 위해 1~100사이의 난수를 생성한다. 
+    (Math.random() * 최대값) + 최소값
+    이와 같이 생성하면 된다. 
+    */
+    var comNumber = parseInt(Math.random() * 100) + 1;
+    alert("컴퓨터가 생성한 난수="+ comNumber);
+
+    //게임이미지와 시도횟수 DOM 가져오기 
+    var gameImg = document.getElementById("gameImg");
+    var tryCount = document.getElementById("tryCount");
+
+    //사용자가 숫자를 입력한 후 확인 버튼을 누르면 호출 
+    function gameStart(){
+
+        if(gameCount>=7){
+            alert("시도횟수 초과로 게임을 재시작합니다.");
+            //페이지의 새로고침으로 F5를 누른것과 동일하다. 
+            location.reload();
+            //여기서 함수의 실행은 종료된다. 
+            return;
+        }
+
+        //입력값이 있는지 확인
+        var inputNum = document.getElementById("inputNum").value;
+        if(!inputNum){
+            alert("1~100사이의 숫자를 입력해주세요");
+            document.getElementById("inputNum").focus();
+            document.getElementById("inputNum").value = 0;
+        }
+        else if(inputNum<=0 || inputNum>100){
+            alert("입력범위를 초과했습니다.");
+            document.getElementById("inputNum").value = 1;
+            gameImg.src = "../images/error.jpg";
+        }
+        else{
+            //입력값이 정상범위에 있을때는 게임을 진행한다.
+            gameCount++;//게임카운트 1 증가 
+            if(comNumber == inputNum){
+                alert("정답입니다.");
+                gameImg.src = "../images/answer.jpeg";
+                document.getElementById("reload").style.display = "inline";
+            } 
+            else if(comNumber > inputNum){
+                gameImg.src = "../images/up.jpg";
+                tryCount.innerHTML = gameCount;
+            } 
+            else if(comNumber < inputNum){
+                gameImg.src = "../images/down.jpg";
+                tryCount.innerHTML = gameCount;
+            } 
+        }
+    }
+    </script>
+</body>
+</html>

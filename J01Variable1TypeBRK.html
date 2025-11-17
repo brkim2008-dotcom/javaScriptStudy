@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <H2>변수 와 타입</H2>
+   <script>
+    var num;
+    console.error("자료 초기화 전")
+    console.log("자료형:", typeof(num), "데이터:". num);
+
+    console.error("변수 초기화 후")
+    num = 100;
+    console.log("자료형:", typeof(num), "데이터:", num);
+
+    num = '문자열';
+    console.log("자료형:", typeof(num), "데이터:", num);
+
+     num = true;
+    console.log("자료형:", typeof(num), "데이터:", num);
+
+    var num1=10, num2, str1="자바스크립트", str2;
+    var result = num1 + num2;
+    if(isNaN(result)) {
+      console.log("NaN이다. 즉 숫자가 아니다")
+    }
+    
+
+
+  </script>
+  
+</body>
+</html>

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <script>
+    function filterTest() {
+      console.error("filterTest1() called..조건에 맞는 엘리먼트만 추출");
+      var oldArray = [1,2,3,4,5];
+      var newArray = oldArray.filter(function(currentVal) {
+        console.log("현재원소", currentVal);
+        return currentVal<=3;
+      });
+      console.log(newArray);
+    }
+
+    function filterTest2() {
+      console.error("filterTest2() called..JSON 객체형 배열 사용 및 검색");
+      var oldJsonArray = [
+        {name : "혜빈", salary : 1000000},
+        {name : "제인", salary : 2000000},
+        {name : "나윤", salary : 3000000},
+        {name : "주이", salary : 4000000},
+        {name : "아인", salary : 5000000},
+        {name : "낸시", salary : 6000000},
+      ];
+
+      var newJsonArray = oldJsonArray.filter(function(currentVal){
+        return currentVal.salary>=3000000;
+      }, undefined);
+      console.log(newJsonArray);
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h2>구조분해할당(Destructuring assignment)</h2>
+  <script>
+    let func1 = function() {
+      let arr1 = ["yuyeom", "sung"]
+      let [firstName1, lastName1] = arr1;
+      console.log('결과가뵤1', firstName1, lastName1);
+    }
+
+    let func2 = function() {
+      let [firstName2, lastName2] = "yuyeon sung".split('');
+      console.log('결과2', firstName2, lastName2);
+
+    }
+    let func3 = function() {
+      let [name1, name2, ...rest] = ["유비", "관우", "장비", "조자룡"];
+      console.log('결과4-1', name1, name2)  ;
+      console.log('결과4-2', rest[0], rest[1], rest.length);
+    }
+
+  </script>
+  <button type=""
+  
+</body>
+</html>

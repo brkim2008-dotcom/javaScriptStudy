@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h2>ES6에서 등장한 let</h2>
+  <script>
+    /*
+    let은 함수내에서 사용하면 함수스코프(영역)를 가지게 된다. 
+    즉, 이 함수의 지역변수로 선언된다.
+    */
+    function myFunc1() {
+      let num1 = 1;
+    }
+
+    function myFunc2() {
+      console.log("myFunc2()메서드안의 num1="+ num1);
+    }
+ /*
+ num1늠 함수의 지역내에서만 사용할 수 있는 
+ */
+    myFunc1();
+      // console.log("myFunc3()메서드안의 num1="+ num1);
+    
+    // myFunc2() ;
+    // console.log("전역지역 num2="+ num2);
+
+    /*
+    let은 블록스코프 특성도 가진다.
+    따라서 for문의 블록을 벗어나면 메모리에서 소멸되어 사용할 수 없다.
+    */
+    for(let i=0 ; i<=10 ; i++) {
+      console.log("for루프밖 i="+ i);
+    }
+    //for문의 지역을 벗어나는 순간 소멸되므로 사용할 수 없다.  에러
+    console.log("for루프밖 i="+ i);
+
+  </script>
+</body>
+</html>

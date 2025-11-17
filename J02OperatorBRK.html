@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <H2>연산자</H2>
+  <script>
+    console.error("산술 연산자");
+    console.log("결과1=", 3 % 5 * 2 + 10 / 5);
+    console.log("결과2=", 3>9==0);
+    console.log("결과3=", (-1) ? true : false);
+    console.log("결과4=", (null) ? true : false);
+    console.log("결과5=", (10-10) ? true : false);
+    console.log("결과6=", ("자바스크립트") ? true : false);
+
+    console.error("논리 연산자");
+    console.log("결과=", (3>2) || 5<+10 && !(3-4));
+
+    console.error("증감 연산자");
+    var num=10;
+
+    console.log("num=", ++num);
+    console.log("<br/>num=", num++);
+    console.log("<br/>num=", num);
+    console.error("복합대입 연산자");
+    console.log("num%=5=", num%=5);
+  </script>
+</body>
+</html>

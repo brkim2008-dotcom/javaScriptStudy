@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+
+  <script>
+    (function reduceTest1(){
+      console.error("reduceTest1() called..기본사용법");
+      var oldArray = [0,1,2,3,4];
+      oldArray.reduce(function(previousVal, currentVal, index, array) {
+        console.log(previousVal, currentVal, index);
+      });
+    }) ();
+
+    function reduceTest2() {
+      console.error("reduceTest2() called..return값 사용하기");
+      var oldArray = [0,1,2,3,4] ;
+      var sum = oldArray.reduce(function(prev, currentVal) {
+        console.log(prev, currentVal);
+        return previousVal + currentVal;
+      });
+      console.log(sum);
+    }
+
+    function reduceTest3(){
+      console.error("reduceTest3() called..초기값 사용하기");
+      var oldArray = [0,1,2,3,4];
+      var sum = oldArray.reduce(function(prev, currentVal) {
+        console.log(prev + currentVal);
+        }, 2);
+        console.log(sum);
+    }
+
+    function reduceTest4(){
+      console.error("reduceTest4() called..배열에서 중복값을 제거하는 함수 구현");
+      var oldArray = [0,1,2,3,3,3,4,5,5,6,6];
+      var newArray = oldArray.reduce(
+        function(previousVal, currentVal){
+          if(previousVal.indexOf(currentVal)<0) {
+            previousVal.push(currentVal);
+          }
+          return previousVal;
+        }, []);
+        console.log(newArray);
+      )
+    }
+  </script>
+</head>
+<body>
+  
+  
+</body>
+</html>

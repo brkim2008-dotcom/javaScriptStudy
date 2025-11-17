@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script>
+    console.error("출력1")
+    var i=1;
+    while(i<=5) {
+      console.log("i="+ i);
+      i++;
+    }
+
+    console.error("출력2")
+    let sum = 1;
+    let j=1;
+    while(j<=10) {
+      sum += j;
+      j++;
+    }
+    console.log("1~10까지의 합", sum);
+  </script>
+</head>
+<body>
+  <h2>반복문 - while문</h2>
+  <script>
+    document.write("<h3>출력3 : 구구단</h3>");
+    let dan = 2;
+    while(dan<=9) {
+      let su = 1;
+      while(su<=9) {
+        document.writeln(dan+ '*' + su +'='+ (dan*su)+'&nbsp;');
+        su++;
+      }
+      document.write('<br>');
+      dan++
+    }
+  </script>
+  
+
+
+  
+</body>
+</html>

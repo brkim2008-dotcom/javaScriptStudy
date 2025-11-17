@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<script>
+    /*
+    reduce함수 : 배열을 순회하면서 원소의 값을 하나로 줄여서 반환한다. 
+    -즉 반환값이 있으나 배열이 아닌, 하나의 단일 결과값만 반환된다는 것이다. 
+    -thisArgs 대신 초깃값을 사용한다. 
+
+    형식]
+        반환결과 = 원본배열.reduce(
+                        콜백함수(이전회차의반환값, 현재값, 인덱스, 원본배열){
+                            실행부;
+                            return 반환값; 
+                        }, 
+                        초깃값
+                    );
+
+    실행과정]  -  배열의 크기가 N이라고 가정했을때
+
+        -초깃값이 있다면 -> N번 반복한다. 
+
+            previousVal
+                1회차 : 초깃값으로 지정됨
+                2회차 : return 있다면, 반환값으로 & return이 없다면 undefined 지정
+            currentVal
+                1회차 : 원본배열의 첫번째 값이 지정됨
+                2회차 : 두번째 값이 지정됨  
+
+        -초깃값이 없다면 -> N-1번 반복한다. 
+
+            previousVal
+                1회차 : 원본배열의 첫번째 값 지정 
+                2회차 : 이전회차의 반환값이 지정됨(없다면 undefined)
+            currentVal
+                1회차 : 원본배열의 두번째 값 지정 
+                2회차 : 원본배열의 세번째 값 지정 
+    */
+
+    /*
+    함수정의 및 즉시 호출하기
+    (function(){ 실행부; })();
+
+    즉시실행 함수표현 (IIFE, Immediately Invoked Function Expression) 형태입니다.
+    함수를 소괄호로 감싼후 ()을 붙여주면, 함수 정의 와 동시에 호출되어 실행된다.
+    이미 실행이 된 상태로 페이지가 로드 되므로, 2번 호출할 수 없다.
+    */
+
+    /*
+    콜백함수 내에서 반환값이 없고, 초깃값도 지정하지 않은 상태.
+    previousVal
+        1회 : 초깃값이 없으므로 원본배열의 첫번째 값 할당
+        2회 : 콜백함수의 반환값이 없으므로 undefined 할당 
+    currentVal
+        1회 : 원본배열의 두번째 값 할당 
+        2회 : 세번째 값 할당(이후 순차적으로 할당됨)
+    따라서 전체 반복횟수는 4회이다. 
+    */
+    (function reduceTest1(){		
+        console.error("reduceTest1() called..기본사용법");
+        var oldArray = [0,1,2,3,4];
+        oldArray.reduce(function(previousVal, currentVal, index, array) {
+            console.log(previousVal, currentVal, index);            
+        });
+    })();
+
+    //초깃값은 없으나, 반환값은 있는 콜백함수로 정의 
+    function reduceTest2(){
+        console.error("reduceTest2() called..return값 사용하기");
+		var oldArray = [0,1,2,3,4];
+		var sum = oldArray.reduce(function(previousVal, currentVal) {
+            /*
+            previousVal : 0, 1, 3, 6
+            currentVal  : 1, 2, 3, 4
+            최종적으로 6+4를 반환하여 sum에 할당된다. 
+            */
+			console.log(previousVal, currentVal);
+            //prev와 curr을 더한 결과를 다음 회차로 반환한다. 
+			return previousVal + currentVal;			
+		});        
+		console.log(sum); // 10 
+	}
+    
+    //초깃값도 있고, 반환값도 있는 형태의 콜백함수 정의 
+    function reduceTest3(){		
+        console.error("reduceTest3() called..초기값 사용하기");
+		var oldArray = [0,1,2,3,4];
+        /*
+        초깃값이 있으므로 previous의 첫번째 값은 2가 할당된다. 
+        원본배열에서 이미 사용된 값이 없으므로 current에는 첫번째 요소가
+        할당된다. 
+        previousVal : 2, 2, 3, 5, 8 
+        currentVal  : 0, 1, 2, 3, 4
+        원본배열의 크기인 5회 반복되고, 마지막 회차는 8+4의 결과를 반환하므로
+        최종결과 12가 sum에 저장된다. 
+        */
+		var sum = oldArray.reduce(function(previousVal, currentVal) {
+			console.log(previousVal, currentVal); 
+			return previousVal + currentVal;			
+		}, 2); 
+		console.log(sum); // 12 
+	}
+
+    //초깃값과 반환값이 있는 콜백함수로 정의 4
+    function reduceTest4(){
+        console.error("reduceTest4() called..배열에서 중복값을 제거하는 함수 구현");
+		var oldArray = [0,1,2,3,3,3,4,5,5,6,6]; 
+        /*
+        초깃값이 빈 배열이므로 prev의 첫번째 값은 []이 된다. 
+        초깃값이 있으므로 curr은 원본배열 전체 요소가 순서대로 지정된다. 
+        */
+		var newArray = oldArray.reduce(
+            function(previousVal, currentVal){		
+                /*
+                indexOf는 배열 내부에 특정 요소가 있는 경우 인덱스를 반환한다. 
+                없는 경우에는 -1을 반환한다. 따라서 배열 내부에 찾는 값이 
+                없는 경우에만 prev 배열에 해당 요소를 추가한다. */					
+				if(previousVal.indexOf(currentVal)<0){
+					previousVal.push(currentVal);
+				}
+				return previousVal;			
+			}, []);
+        /*
+        previousVal : [] > [1] > [1,2] > [1,2,3] > ...
+        currentVal : 0,1,2,3,3,3,4,5,5,6,6
+        배열에 3까지 추가되면 그 이후에 있는 3은 더이상 추가되지 않는다. 
+        */
+		console.log(newArray);
+        
+	}
+</script>
+<body>
+    <h2>고차함수 - reduce()</h2>
+    <div>
+        <!-- 이미 <scirpt>태그내에서 실행되었기에, 별도로 호출할 수 없다. -->
+        <input type="button" onclick="reduceTest1();" value="reduce1">        
+        <!-- 두번째 부터는 정상적으로 호출된다.  -->
+        <input type="button" onclick="reduceTest2();" value="reduce2">
+        <input type="button" onclick="reduceTest3();" value="reduce3">
+        <input type="button" onclick="reduceTest4();" value="reduce4">
+    </div>    
+</body>
+</html>

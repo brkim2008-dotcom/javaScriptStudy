@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>J18FormObject03.html</title>
+<style>
+    /* input 태그중 type이 checkbox인 엘리먼트를 선택하되 현재 상태가
+    disabled인 것만 선택해서 스타일을 적용한다. 
+    그리고 after 선택자를 통해 체크박스를 가릴 수 있는 사각박스를 만들어
+    비활성화 상태를 강조할 수 있다. */
+    input[type='checkbox']:disabled::after{
+        width: 12px; height: 12px; border-radius: 3px;
+        top: 0px; left: -1px; position: relative;
+        background-color: #9f9f9f;
+        content: ''; display: inline-block; visibility: visible;
+        border: 2px solid white;
+    }
+</style>
+<script>
+function choiceOne(flag){	
+    var f = document.choiceFrm;
+    /*
+    운동 혹은 과목을 선택했을때 다른 항목을 선택할 수 없도록 비활성화한다. 
+    DOM요소.disabled = true;
+        => 이와 같이 비활성화되면 checkbox인 경우 체크할 수 없고, 
+        text인 경우에는 값을 입력/수정을 할 수 없게된다. 또한 submit 했을때
+        서버로 값이 전송되지 않는다. 
+    */
+    if(flag==1){ 
+        //항목 전체를 비활성화 시켜준다. 
+        for(var i=0 ; i<f.t1.length ; i++){
+            f.t1[i].disabled = true;
+        }      
+        //여기서는 활성화 한다. 
+        for(var i=0 ; i<f.s1.length ; i++){
+            f.s1[i].disabled = false;
+        }
+    }
+    else if(flag==2){  
+        for(var i=0 ; i<f.s1.length ; i++){
+            f.s1[i].disabled = true;
+        }		
+        for(var i=0 ; i<f.t1.length ; i++){
+            f.t1[i].disabled = false;
+        }
+    }	
+}
+//운동은 2개만 체크할 수 있다. 
+function spoChoice(){	
+    var fn = document.choiceFrm;
+    var chkNum = 0;
+    //운동 항목의 갯수만큼 반복
+    for(var i=0 ; i<fn.s1.length ; i++){
+        //체크된 항목이 있을때 1증가 
+        if(fn.s1[i].checked==true) chkNum++;
+    }
+    //체크된 항목이 2개 이상이라면..
+    if(chkNum>=2){
+        //체크가 안된 항목을 찾아서 비활성화 한다. 
+        for(var i=0 ; i<fn.s1.length ; i++){
+            if(fn.s1[i].checked==false){
+                fn.s1[i].disabled = true;
+            }
+        }
+    }
+    else{
+        //만약 2개 미만이라면 활성화 시켜준다. 
+        for(var i=0 ; i<fn.s1.length ; i++){
+            fn.s1[i].disabled = false; 
+        }	
+    }
+}
+function subChoice(){
+    alert("과목선택함. 본인이 직접 구현.");
+}
+</script>
+</head>
+<body>
+    <h2>radio / checkbox 응용하기</h2>
+
+    <form name="choiceFrm">
+    <fieldset>
+        <legend>You 운동?? or 공부??</legend>
+        <!-- label 태그로 input과 텍스트를 묶어주면 선택영역을 조금 더
+         넓게 사용할 수 있다. -->
+        <label>
+            <!-- 이벤트 리스너에서 this.value를 인수로 전달하면 해당 
+             함수에서는 value속성값을 매개변수로 받을 수 있다. -->
+            <input type="radio" name="rad" value="1"
+                onclick="choiceOne(this.value);" /> 운동
+        </label>
+        <!-- input의 id속성값과 label태그의 for속성값을 동일한 값으로 
+         설정해도 동일한 효과가 나타난다. -->
+        <input type="radio" name="rad" value="2" id="rad_2"
+            onclick="choiceOne(this.value);" />
+        <label for="rad_2">공부</label>
+    </fieldset>
+
+    <fieldset>
+        <legend>좋아하는 운동 2개만 선택하셈</legend>
+        <input type="checkbox" name="s1" onclick="spoChoice();" />야구
+        <input type="checkbox" name="s1" onclick="spoChoice();" />농구
+        <input type="checkbox" name="s1" onclick="spoChoice();" />축구
+        <input type="checkbox" name="s1" onclick="spoChoice();" />배구
+        <input type="checkbox" name="s1" onclick="spoChoice();" />핸드볼
+        <input type="checkbox" name="s1" onclick="spoChoice();" />테니스			
+    </fieldset>
+
+    <fieldset>
+        <legend>좋아하는 과목 3가지만 고르삼</legend>
+        <input type="checkbox" name="t1" onclick="subChoice();" />국어
+        <input type="checkbox" name="t1" onclick="subChoice();" />영어
+        <input type="checkbox" name="t1" onclick="subChoice();" />수학
+        <input type="checkbox" name="t1" onclick="subChoice();" />역사
+        <input type="checkbox" name="t1" onclick="subChoice();" />물리
+        <input type="checkbox" name="t1" onclick="subChoice();" />화학
+        <input type="checkbox" name="t1" onclick="subChoice();" />전산
+    </fieldset>
+    </form>	
+</body>
+</html>

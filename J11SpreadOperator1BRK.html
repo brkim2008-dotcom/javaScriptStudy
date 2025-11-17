@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <H2>스프레드 연산자(Spred Operator)</H2>
+  <script>
+    let arr1 = [1, 2, 3];
+    let arr2 = [4, 5, 6];
+
+    let new_arr1 = arr1.concat(arr2);
+    console.log('결과1', new_arr1)  ;
+
+    let new_arr2 = [...arr1, ...arr2];
+    console.log('결과2', new_arr2);
+
+    let arr3 = [1, 2, 3];
+    let arr4 = [...arr3, 4, 5, 6];
+    console.log('결과3', arr4);
+
+    let str1 = 'good morning';
+    let str2 = [...str1];
+    console.log('결과4', str2);
+  </script>
+</body>
+</html>

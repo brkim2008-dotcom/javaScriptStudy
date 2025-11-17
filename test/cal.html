@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+ <h2>1. 폼 요소 (Form Element)</h2>
+    <label for="userInput">메시지 입력:</label>
+    <input type="text" id="userInput" value="여기에 입력하세요"> 
+    <button onclick="displayMessage()">메시지 출력</button>
+
+    <hr>
+
+    <h2>2. 구조 요소 (Structural Element)</h2>
+    <div id="outputArea">
+        여기에 입력된 메시지가 출력됩니다.
+    </div>
+
+    <script>
+        function displayMessage() {
+            // 1. 폼 요소 (Input)에서 현재 값(.value)을 읽어오기
+            var inputElement = document.getElementById("userInput");
+            var message = inputElement.value; 
+
+            // 2. 구조 요소 (Div)의 내부 콘텐츠(.innerHTML)에 값을 할당하기
+            var outputElement = document.getElementById("outputArea");
+            
+            // 사용자가 입력한 텍스트를 굵은 글씨(<strong>)로 감싸서 출력 (HTML 포함)
+            outputElement.innerHTML = "<strong>입력된 내용:</strong> " + message;
+        }
+    </script>
+
+</body>
+</html>

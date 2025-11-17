@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J06BreakContinue.html</title>
+</head>
+<body>
+    <h2>배열</h2>
+    <script>
+        
+        function printArr(arr){                          //배열 출력용 함수 정의
+            for(var i=0 ; i<arr.length ; i++){            //배열의 크기만큼 반복          
+                console.log("자료형:"+ typeof(arr[i]) //인덱스와 타입, 값을 출력
+                    +", ["+i+"]:"+ arr[i]);                
+            }
+        }
+        console.error("배열1")
+        
+        var array = new Array(5);            //Array객체로  크기가 5인 배열 생성
+        array[0] = 100;                      //number 타입 - 모든 타입 저장 가능
+        array[1] = '자바스크립트';           //string 타입
+        array[2] = new Date();               //object 타입
+        array[3] = 3.14; 
+        array[4] = false;                   //boolean 타입   
+        printArr(array);
+        
+        console.error("배열2")
+        /*
+        배열 기호인 대괄호를 이용해서, 선언과 동시에 초기값을 지정한다. 
+        요소의 갯수에 의해 크기는 자동으로 결정된다. 
+        */
+        var initNoNew = [1, "Javascript", true, 10.1];
+        printArr(initNoNew);
+
+        console.error("배열3")
+        /*
+        크기를 지정하지 않은 상태로 배열 정의. 
+        이 경우 마지막 요소에 의해 크기가 결정, 인덱스를 건너뛰면 undefined 저장. 
+        */
+        var nosize = new Array();
+        nosize[0] = 100; 
+        nosize[3] = 'Javascript'; 
+        printArr(nosize);
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h2>배열</h2>
+  <script>
+    function printArr(arr) {
+      for(var i=0 ; i<arr.length ; i++) {
+        console.log("자료형"+ typeof(arr[i])
+      +", ["+i+"]"+ arr[i]);
+      }
+    }
+
+    console.error("배열1")
+    var array = new Array(5);
+    array[0] = 100;
+    array[1] = '자바스크립트';
+    array[2] = new Date();
+    array[3] = 3.14;
+    array[4] = false;
+
+    console.error("배열2")
+    var initNoNew = new Array()
+  </script>
+  
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h2>스프레드 연산자</h2>
+  <script>
+    function add(...rest) {
+      let sum = 0;
+      for (let item of rest) {
+        sum += item;
+      }
+      return sum;
+    }
+    console.log('결과1-1', add(1));
+    console.log('결과1-2', add(1, 2));
+    console.log('결과1-3', add(1, 2, 3));
+
+    let addMul = (method, ...rest) => {
+      if (method==='add') {
+        let sum = 0;
+        for (let item of rest) {
+          sum += item;
+        }
+        else if (method==='multiply') {
+          let mul = 1;
+          for (let item of rest) {
+            mul *= item;
+          }
+          return mul;
+        }
+      }
+      console.log('결과2-2', addMul('add', 1,2,3,4));
+      con
+ 
+
+    })
+  </script>
+  
+</body>
+</html>
