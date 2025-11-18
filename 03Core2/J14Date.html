@@ -11,7 +11,7 @@
         /*
         Date객체
         : 현재 날짜와 시간을 얻어온 후 날짜에 대한 정보와 계산을 할수있다. 
-        setXX() : 날짜를 지정
+        setXX() : 날짜를 지정   --- set 셋팅함 vs get 읽어옴 ---
         getXX() : 시스템의 날짜를 얻어올 때 사용 
         */
         console.error("Date 객체");  
@@ -34,23 +34,23 @@
         console.log(y, mo, d, h, mi, s);
             
         console.error("월/일/시간만 변경후 출력");
-        date.setMonth(11); //12월로 설정
+        date.setMonth(11);                                       //12월로 설정
         date.setDate(25);
         date.setHours(13);
         var mo2 = date.getMonth()+1;
         var d2 = date.getDate();
-        //올해 12월 25일 13시로 설정됨 
-        console.log(y+"년 "+mo2+"월 "+d2+"일");
-    
+         
+        console.log(y+"년 "+mo2+"월 "+d2+"일");  //올해 12월 25일 13시로 설정됨
+
         console.error("올해 크리스마스의 요일얻기");        
         var week = ['일', '월', '화', '수', '목', '금', '토'];
         //getDay() : 요일을 0~6까지의 정수로 반환. 일요일부터 시작한다. 
         console.log(week[date.getDay()]);
 
         /*
-        getTime() : 1970년1월1일 0시부터 현재까지의 시간을 초 단위로 계산해서
-            반환한다. 이를 타임스템프라고 한다. JS는 1/1000초 단위의 시간을
-            사용하므로 1000을 곱해줘야한다. 
+        getTime() : 1970년1월1일 0시 ~ 현재까지 시간을 초 단위로 계산, 반환한다.
+                    이를 타임스템프라고 한다. 
+                    JS는 1/1000초 단위의 시간을 사용하므로 1000을 곱해줘야한다. 
         */
         //올해 크리스마스로 설정
         var startDate = new Date(y, 11, 25);  
