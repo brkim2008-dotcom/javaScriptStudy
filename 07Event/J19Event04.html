@@ -22,7 +22,7 @@
         //DOM요소 얻어옴
         mBox = document.getElementById("myBox");
         //DOM요소에 click 이벤트 리스너를 부착 후 함수를 연결함 
-        //함수 연결시 소괄호는 제거해야 한다. 
+        //함수 연결시 소괄호는 제거해야 한다. - 소괄호는 실행하라는 의미
         mBox.onclick = clickFunc;   
         // mBox.onclick = clickFunc(); //연결안됨 
         /* contextmenu 이벤트는 마우스 우클릭시 발생된다. 이때도 함수는
@@ -37,7 +37,8 @@
     }
     //마우스 우클릭시 실행할 함수 
     function rClickFunc(){
-        //우클릭시 나오는 컨텍스트메뉴(팝업메뉴)를 차단한다. 
+        // 우클릭시 나오는 컨텍스트메뉴(팝업메뉴)를 차단한다. 
+        // 즉, 이벤트가 발생할 때 "기본동작"을 차단하는 역할을 한다
         event.preventDefault();
         mBox.innerText = globalNum--;
         mBox.style.color = 'blue';

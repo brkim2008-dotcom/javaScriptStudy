@@ -8,22 +8,23 @@
     <script>
     /*
     이벤트 활용2 : window와 같은 객체에 이벤트 리스너를 부착한다. 
-        window 객체는 JS의 최상위 객체로 현재 HTML 문서를 실행하고 있는
-        웹브라우저를 가리킨다. 
+                   window 객체는 JS의 최상위 객체로 
+                   현재 HTML 문서를 실행하고 있는 웹브라우저를 가리킨다. 
     */
     window.onload = function(){
         alert("해당 문서의 load가 완료되었습니다.");
 
         /*
-        문서의 로드가 완료된 후 해당 코드가 실행되므로 이 경우에는 
-        문제없이 DOM요소를 가져올 수 있다. */
+        문서의 로드가 완료된 후 해당 코드가 실행되므로 
+        이 경우에는 문제없이 DOM요소를 가져올 수 있다. 
+        */
         var i = document.getElementById('myInput').value;
         alert("i="+ i);
     }
 
     /*
-    JS는 인터프리터 방식으로 동작하므로 해당 코드가 실행되는 시점에는
-    정의된 DOM요소가 없으므로 에러가 발생된다. 
+    JS는 인터프리터 방식으로 동작하며 
+    해당 코드가 실행되는 시점에는 정의된 DOM요소가 없으므로 에러가 발생된다. 
     */
     // var i = document.getElementById('myInput').value;
     // alert("i="+ i);
