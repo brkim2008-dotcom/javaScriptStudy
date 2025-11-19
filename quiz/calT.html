@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <style>
+    table{
+      border: 1px solid #000000;
+      background-color: #dddddd;
+      border-radius: 10px;
+    }
+    button, input{
+      border: 1px solid #dddddd;
+      border-radius: 10px;
+      font-size: 1.5em; height: 50px;
+      color: #ffffff;
+    }
+    .btn_type1{
+      width: 204px;background-color: #7c7c7c;
+    }
+    .btn_type2{
+      width: 100px;background-color: #373737;
+    }
+    .btn_type3{
+      width: 100px;background-color: #FA960A;
+    }
+    #lcd{
+      background-color: #70C738;font-size: 40px;
+      border-radius: 10px;font-weight: bold;
+      text-align: right;padding: 10px;
+    }
+    /* LCD에 텍스트가 길어지게 되면 영역을 벗어나게 되므로 
+    overflow속성으로 텍스트를 적당히 잘라 표시할 수 있다. */
+    #out-lcd{
+      width:410px;overflow:hidden;
+    }
+  </style>
+  <script>
+    function inputnum(param) {
+      document.getElementById('lcd');
+      
+      lcd.innerHTML += param; 
+    }
+  </script>
+</head>
+<body>
+  <h2>계산기</h2>
+  <!-- 3행4열의 테이블 생성 -->
+  <table align="center">
+    <tr>
+      <td colspan="4">
+        <div id="out-lcd">
+          <div id="lcd">0</div>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <td colspan="2"><button class="btn_type1">Backspace</button></td>
+      <td colspan="2"><button class="btn_type1">Clear</button></td>
+    </tr>
+    <tr>
+      <td><input type="button" value="1" class="btn_type2"
+        onclick="inputnum(1);"></td>
+      <td><input type="button" value="2" class="btn_type2"
+        ></td>
+      <td><input type="button" value="3" class="btn_type2"
+        ></td>
+      <td><input type="button" value="+" class="btn_type3"
+        ></td>
+    </tr>
+  </table>
+</body>
+</html>
+

@@ -24,9 +24,10 @@ function fnGetElementsByTag(){
     var checkString = "", inputString;
     //input태그의 갯수는 총 5개 있음 
     for(var i=0 ; i<inputs.length ; i++) {
-        /* input 태그 중 checkbox 이면서 체크된 상태의 엘리먼트(요소)만
-        선택해서 value 속성값을 읽어온다. 이 값을 문자열 변수에 연결한다. */
+        /* input 태그 중 checkbox 이면서 && 체크된 상태의 엘리먼트(요소)만
+           선택해서 value 속성값을 읽어온다. 이 값을 문자열 변수에 연결한다. */
         if(inputs[i].type=="checkbox" && inputs[i].checked==true) {	
+            // 영문을 한글로 변환 후 문자열 변수에 연결한다.
             checkString += getString(inputs[i].value)+" "; 
 
             //checkbox를 button으로 동적 변경한다. 
@@ -34,8 +35,9 @@ function fnGetElementsByTag(){
             inputs[i].value = "동적버튼변경";
         }
 
-        /* input 태그 중 type이 text이고, name이 txt인 엘리먼트를 선택하여
-        value 속성값을 읽어와 변수에 저장한다. */
+        /* input 태그 중 
+           type이 text이고  && name이 txt인 엘리먼트를 선택하여
+           value 속성값을 읽어와, 변수에 저장한다. */
         if(inputs[i].type=="text" && inputs[i].name=="txt"){
             inputString = inputs[i].value;	
         }	

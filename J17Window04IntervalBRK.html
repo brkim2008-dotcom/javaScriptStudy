@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script>
+    function fnOnce() {
+      alert("5초후 딱 한번 실행");
+    }
+    function fnContinue() {
+      alert("3초마다 매번 실행");
+    }
+
+    var timerOnce, timerMode;
+
+    function fnCallAfter(flag) {
+      if(flag=="T"){
+        timerOnce = window.setTimeout()
+      }
+    }
+  </script>
+</head>
+<body>
+  <h2>setInterval(), setTimeout() 함수</h2>
+
+  <h3>일정 시간후 함수실행</h3>
+  <input type="button" value="5초후 함수실행" 
+         onclick="fnCallAfter('T');" />
+  <input type="button" value="함수 호출중지" 
+         onclick="fnCallBreak('1');" />       
+
+  <h3>일정시간마다 함수실행</h3>
+  <input type="button" value="3초마다 함수실행" 
+         onclick="fnCallAfter('I');" />
+  <input type="button" value="함수 호출중지" 
+         onclick="fnCallBreak('2');" />    
+         
+  <h3>간단한 디지털 시계 구현하기</h3>
+  <span id="clock" style="color: red; font-size: 1.8em;
+         font-weight: bold;"></span> 
+         onclick="fnCallAfter('I');" />
+  <button type="button" onclick="displayTimeCall();" >
+    디지털시계
+  </button>
+                  
+</body>
+</html>

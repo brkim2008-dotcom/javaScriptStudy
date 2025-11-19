@@ -18,25 +18,26 @@ function findZipcode(){
 		//창의 이름인 'Zip'을 지우면 버튼을 누를때마다 새로운 팝업창이 띄워진다.
     window.open("./pages/zipcode.html",
             "Zip",
-            "width=500, height=600, left=100, top=100, scrollbars=yes,"
-						+"location=yes, toolbar=yes, menubar=yes, resizable=yes");   
+            "width=500, height=600, left=100, top=100,"
+						+"scrollbars=yes,location=yes, toolbar=yes, menubar=yes, resizable=yes");   
 		/*
-		location, toolbar, menubar, resizable 속성들은 익스플로러에서만 
-		적용되므로 현재는 사용되지 않는다. 
+		location, toolbar, menubar, resizable 속성들은 
+		익스플로러에서만 적용되므로 현재는 사용되지 않는다. 
 		*/
 }     
 
 //팝업창의 참조값을 저장하기 위한 전역변수 
 var winObj1;
 function popFirst(){
-	/* 팝업창을 열고, 참조값을 전역변수에 저장한다. 이 값을 통해 팝업창을
-	제어할 수 있다. */
+	/* 팝업창을 OPEN할 때 반환되는 참조값을 전역변수에 저장한다. 
+	   이 값을 통해 팝업창을 제어할 수 있다. */
 	winObj1 = window.open('./pages/popup01.html', 'pop1', 
 													'width=500, height=300, left=0, top=0')
 }
 function popClose(){
 	alert('팝업창1을 닫습니다.');
-	/* self 대신 팝업창의 참조변수를 사용하면 부모창에서 제어할 수 있다. */	
+	/* self 대신 팝업창의 참조변수를 사용하면 부모창에서 제어할 수 있다. 
+	*/	
 	winObj1.close();
 }
 </script>

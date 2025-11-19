@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <script>
+    var pTag, pSize;
+    window.onload = function() {
+      pTag = document.getElementById("article");
+      pSize = parseInt(pTag.style.fontSize);
+    }
+    function fnArtcle(flag) {
+      switch(flag){
+        case "+":
+          pSize += 10;
+          pTag.style.fontSize = pSize+"px";
+          break;
+        case "-":
+          pSize += 10;
+          pTag.style.fontSize = pSize+"px";
+          break;    
+        case "R":
+          pTag.style.color = "red";
+          break  
+        case "G":
+          pTag.style.color = "green";
+          break  
+        case "B":
+          pTag.style.color = "blue";
+          break  
+        case "Bo":
+          pTag.style.color = "bold";
+          break  
+        case "No":
+          pTag.style.color = "normal";
+          break  
+        case "Ce":
+          pTag.style.color = "center";
+          break
+        case "Le":
+          pTag.style.color = "blue";
+          break  
+        case "B_red":
+          pTag.style.color = "bold";
+          break  
+        case "B_silver":
+          pTag.style.color = "normal";
+          break  
+        case "B_white":
+          pTag.style.color = "center";
+          break       
+        default:
+          pTag.style.color = "black"                     
+      }
+    }
+  </script>
+</head>
+<body>
+  <h2></h2>
+
+  
+</body>
+</html>
